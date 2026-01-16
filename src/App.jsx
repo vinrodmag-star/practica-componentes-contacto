@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import Skill from './Skills';
+import Skill from './assets/components/Skills';
+import Contact from './assets/components/Contact';  
 
 function App() {
   // Tarea: Crear el array de habilidades
@@ -8,25 +9,33 @@ function App() {
   // Tarea: Añadir el estado showSkills (valor inicial false)
   const [showSkills, setShowSkills] = useState(false);
 
-  // Función para manejar el clic (opcional, puedes ponerlo directo en el onClick)
-  const toggleSkills = () => {
-    setShowSkills(!showSkills);
-  };
+ const [showContact,setShowContact]=useState(true);
 
-  return (
+
+ return (
     <div style={{ padding: '20px', textAlign: 'center' }}>
-      <h1>Práctica: Estado en React</h1>
+      <h1>Perfil Profesional</h1>
 
-      {/* Tarea: Botón para mostrar u ocultar */}
-      <button onClick={toggleSkills}>
+      {/* Tu componente anterior */}
+      <button onClick={() => setShowSkills(!showSkills)}>
         {showSkills ? 'Ocultar Habilidades' : 'Mostrar Habilidades'}
       </button>
+      <Skill array={skills} show={showSkills} />
 
-      {/* Espaciador visual */}
-      <div style={{ marginTop: '20px' }}>
-        {/* Tarea: Componente que recibe el estado y el array por props */}
-        <Skill array={skills} show={showSkills} />
-      </div>
+      <hr />
+
+      {/*  Uso del componente Contact con sus props */}
+      {/* Pasamos la prop adicional 'show' */}
+      <Contact 
+        email="vinrodmag@email.com" 
+        phone="600 123 456" 
+        show={showContact} 
+      />
+      
+      {/* Botón extra para probar la parte 3 */}
+      <button onClick={() => setShowContact(!showContact)}>
+        {showContact ? "Ocultar Contacto" : "Mostrar Contacto"}
+      </button>
     </div>
   );
 }
